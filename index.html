@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASCII Video Studio — Dot-Matrix &amp; ASCII Video</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="renderCanvas"></canvas>
+
+  <!-- Hidden media elements used as real-time frame sources -->
+  <video id="sourceVideo" playsinline loop muted crossorigin="anonymous" hidden></video>
+
+  <!-- Welcome / Source Picker Overlay -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-card">
+      <div class="eyebrow">REAL-TIME VIDEO &amp; WEBCAM</div>
+      <h1>ASCII &amp; Dot-Matrix Video Studio</h1>
+      <p>
+        Turn any <strong>video</strong>, <strong>live webcam</strong>, or photo into a crisp glowing
+        dot-matrix or ASCII portrait on pure black at 60fps.
+      </p>
+      <div class="welcome-actions">
+        <button class="btn-solid" id="heroVideoBtn" type="button">Upload Video</button>
+        <button class="btn-outline" id="heroWebcamBtn" type="button">Start Webcam</button>
+      </div>
+      <span class="welcome-hint">or drag &amp; drop a video/photo anywhere · 100% client-side, no API key</span>
+    </div>
+  </div>
+
+  <!-- Minimal Floating Quick Bar -->
+  <div class="quick-bar" id="quickBar">
+    <button class="pill-btn" id="playPauseBtn" type="button" title="Play / Pause (Space)">Pause</button>
+    <button class="pill-btn" id="controlsToggleBtn" type="button" title="Controls (C)">Controls</button>
+    <button class="pill-btn" id="cinemaBtn" type="button" title="Cinema Mode (H)">Hide UI</button>
+  </div>
+
+  <!-- Collapsible Controls Drawer -->
+  <aside class="drawer hidden" id="drawer">
+    <div class="drawer-header">
+      <span>Studio Controls</span>
+      <button class="close-btn" id="closeDrawerBtn" type="button" aria-label="Close controls">✕</button>
+    </div>
+
+    <input type="file" id="fileInput" accept="video/*,image/*" hidden />
+    <div class="btn-row">
+      <button class="btn-solid sm" id="uploadBtn" type="button">Upload Video / Img</button>
+      <button class="btn-outline sm" id="webcamBtn" type="button">Webcam</button>
+    </div>
+
+    <div class="control-group">
+      <span class="label">Style</span>
+      <div class="seg-grid four" role="group" aria-label="Render style">
+        <button class="seg-btn active" data-style="dots" type="button">Dots</button>
+        <button class="seg-btn" data-style="ascii" type="button">ASCII</button>
+        <button class="seg-btn" data-style="blocks" type="button">Blocks</button>
+        <button class="seg-btn" data-style="word" type="button">Word</button>
+      </div>
+    </div>
+
+    <label class="control-group hidden" id="customWordGroup">
+      <span class="label">Custom Word</span>
+      <input type="text" id="customWordInput" value="EYES" maxlength="24" />
+    </label>
+
+    <div class="control-group">
+      <span class="label">Color Mode</span>
+      <div class="seg-grid three" role="group" aria-label="Color mode">
+        <button class="seg-btn active" data-color="bw" type="button">White</button>
+        <button class="seg-btn" data-color="green" type="button">Green</button>
+        <button class="seg-btn" data-color="original" type="button">Color</button>
+      </div>
+    </div>
+
+    <label class="control-group">
+      <div class="label">
+        <span>Detail (Columns)</span>
+        <strong id="densityVal">130</strong>
+      </div>
+      <input type="range" id="densitySlider" min="50" max="220" step="5" value="130" />
+    </label>
+
+    <label class="control-group">
+      <div class="label">
+        <span>Contrast</span>
+        <strong id="contrastVal">1.35x</strong>
+      </div>
+      <input type="range" id="contrastSlider" min="0.8" max="2.5" step="0.05" value="1.35" />
+    </label>
+
+    <label class="control-group">
+      <div class="label">
+        <span>Brightness</span>
+        <strong id="brightnessVal">1.15x</strong>
+      </div>
+      <input type="range" id="brightnessSlider" min="0.6" max="2.0" step="0.05" value="1.15" />
+    </label>
+
+    <div class="toggle-row">
+      <label class="check-label">
+        <input type="checkbox" id="invertToggle" />
+        <span>Invert</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" id="glowToggle" checked />
+        <span>Subtle Glow</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" id="mirrorToggle" checked />
+        <span>Mirror</span>
+      </label>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-outline sm" id="muteBtn" type="button">Unmute</button>
+      <button class="btn-outline sm" id="snapshotBtn" type="button">Save PNG</button>
+    </div>
+
+    <p class="hint">
+      <kbd>Space</kbd> play/pause · <kbd>C</kbd> controls · <kbd>H</kbd> hide UI
+    </p>
+  </aside>
+
+  <div class="toast hidden" id="toast">
+    Cinema Mode active — press <kbd>H</kbd> or <kbd>Esc</kbd> to bring controls back
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
